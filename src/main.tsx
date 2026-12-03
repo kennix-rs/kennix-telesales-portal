@@ -6,5 +6,6 @@ import { AuthProvider } from './contexts/AuthContext'
 import { DataProvider } from './contexts/DataContext'
 import { ToastProvider } from './contexts/ToastContext'
 import './index.css'
+import './theme.css'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><BrowserRouter><AuthProvider><DataProvider><ToastProvider><App/></ToastProvider></DataProvider></AuthProvider></BrowserRouter></StrictMode>)
