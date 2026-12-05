@@ -49,6 +49,9 @@ export interface Qualification {
 export interface RequirementLocation {
   name: string
   pincode: string
+  // Picked from the State → City list (CRM corrections, item 6); missing on older locations.
+  city?: string
+  state?: string
 }
 
 export interface LandSourcingHandoff {
@@ -166,6 +169,7 @@ export interface Lead {
   salesRejection?: { at: string; by: string; reason: string; attempts: number }
   nurtureReason?: string
   handoffReference?: string
+  salesOwner?: string // who in Sales has the journey now (API mode)
   salesQueue?: SalesQueue
   landSourcingHandoff?: LandSourcingHandoff
 }

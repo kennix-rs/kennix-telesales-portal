@@ -205,7 +205,7 @@ export class LocalCrmService {
       if (needsLand) {
         // Land-dependent journeys go to Land Sourcing and Sales at the same time; Sales coordinates with Land Sourcing.
         // Land Sourcing never gets the customer's phone number, only a masked one (DOMAIN.md §7, gap 7).
-        lead.landSourcingHandoff = { reference: teamReference('LS', journeyId), status: 'Submitted', submittedAt: now(), customerName: lead.name, maskedMobile: maskMobile(lead.phone), locations: clone(lead.qualification.locations), propertyType: lead.qualification.propertyType as PropertyType, size: lead.qualification.size as PropertySize, budget: lead.qualification.budget as BudgetRange, city: lead.city, state: stateFor(lead.city) }
+        lead.landSourcingHandoff = { reference: teamReference('LS', journeyId), status: 'Submitted', submittedAt: now(), customerName: lead.name, maskedMobile: maskMobile(lead.phone), locations: clone(lead.qualification.locations), propertyType: lead.qualification.propertyType as PropertyType, size: lead.qualification.size as PropertySize, budget: lead.qualification.budget as BudgetRange, city: lead.qualification.locations[0]?.city || lead.city, state: lead.qualification.locations[0]?.state || stateFor(lead.city) }
         lead.activities.unshift({ id: uid('ACT'), type: 'Land Sourcing handoff', description: `${lead.landSourcingHandoff.reference} sent to Land Sourcing with customer name, masked mobile, locations, property type, size, budget, city and state.`, actor: 'Current user', createdAt: now() })
       }
       lead.activities.unshift({ id: uid('ACT'), type: 'Sales handoff', description: `Qualified journey sent to Sales as ${lead.handoffReference} under ${lead.salesQueue}.`, actor: 'Current user', createdAt: now() })
