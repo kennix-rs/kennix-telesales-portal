@@ -12,7 +12,7 @@ const apiLead = {
   requirement: '4 BHK villa', budget: '₹1–1.5 Cr', timeline: '6+ months', landStatus: 'Need to Source Land',
   nextAction: 'Sales handoff completed', nextActionAt: null, lastDisposition: e('interested', 'Interested'),
   salesQueue: e('new_lead_for_land_sourcing', 'New Lead for Land Sourcing'), duplicateStatus: null,
-  duplicateOf: null, lostReason: null, handoffReference: 'KX-SH-2026-000248',
+  duplicateOf: null, lostReason: null, handoffReference: 'KX-SH-2026-000248', salesOwner: 'Tanvi Arora',
   landSourcingHandoff: {
     reference: 'KX-LS-2026-000248', status: e('submitted', 'Submitted'), submittedAt: '2026-10-31T10:30:00Z',
     completedAt: null, customerName: 'Rohan Khanna', maskedMobile: '+91 98XXX XX048',
@@ -90,7 +90,7 @@ describe('ApiCrmService', () => {
     const lead = snapshot.leads[0]
     expect(lead).toMatchObject({
       stage: 'Qualified', type: 'Individual', priority: 'Low', source: 'Phone', ownerId: 'u-arjun',
-      lastDisposition: 'Interested', salesQueue: 'New Lead for Land Sourcing', handoffReference: 'KX-SH-2026-000248',
+      lastDisposition: 'Interested', salesQueue: 'New Lead for Land Sourcing', handoffReference: 'KX-SH-2026-000248', salesOwner: 'Tanvi Arora',
       landSourcingHandoff: { reference: 'KX-LS-2026-000248', status: 'Submitted', propertyType: 'Individual House (1 Floor / Villa)', maskedMobile: '+91 98XXX XX048', size: '1,500–2,000 sq ft', budget: '₹1–1.5 Cr', state: 'Delhi' },
     })
     expect(lead.qualification).toMatchObject({ budget: '₹1–1.5 Cr', size: '', landStatus: 'Need to Source Land', salesMeetingTime: '11:30' })

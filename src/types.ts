@@ -166,6 +166,7 @@ export interface Lead {
   salesRejection?: { at: string; by: string; reason: string; attempts: number }
   nurtureReason?: string
   handoffReference?: string
+  salesOwner?: string // who in Sales has the journey now (API mode)
   salesQueue?: SalesQueue
   landSourcingHandoff?: LandSourcingHandoff
 }

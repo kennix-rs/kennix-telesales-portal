@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
@@ -19,7 +19,11 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [accounts, setAccounts] = useState<User[]>([])
-  useState(() => { void crmService.listUsers().then(setAccounts) })
+  useEffect(() => {
+    let active = true
+    void crmService.listUsers().then(users => { if (active) setAccounts(users) })
+    return () => { active = false }
+  }, [])
   const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({ resolver: zodResolver(schema), defaultValues: { email: 'priya.singh@kennix.in', password: PREVIEW_PASSWORD } })
   if (user) return <Navigate to="/home" replace/>
   const submit = async (data: FormData) => {

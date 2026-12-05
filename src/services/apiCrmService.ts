@@ -44,6 +44,7 @@ interface ApiLead {
   nextAction: string; nextActionAt: string | null; lastDisposition: EnumValue | null
   salesQueue: EnumValue | null; duplicateStatus: EnumValue | null; duplicateOf: string | null
   lostReason: string | null; handoffReference: string | null
+  salesOwner?: string | null
   salesRejection?: { at: string; by: string; reason: string; attempts: number } | null
   landSourcingHandoff: {
     reference: string; status: EnumValue; submittedAt: string; completedAt: string | null
@@ -139,6 +140,7 @@ function toLead(lead: ApiLead): Lead {
     lostReason: lead.lostReason ?? undefined,
     ...(lead.salesRejection ? { salesRejection: { ...lead.salesRejection } } : {}),
     handoffReference: lead.handoffReference ?? undefined,
+    ...(lead.salesOwner ? { salesOwner: lead.salesOwner } : {}),
     salesQueue: optional(lead.salesQueue),
     ...(lead.landSourcingHandoff ? {
       landSourcingHandoff: {
