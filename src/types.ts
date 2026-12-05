@@ -49,6 +49,9 @@ export interface Qualification {
 export interface RequirementLocation {
   name: string
   pincode: string
+  // Picked from the State → City list (CRM corrections, item 6); missing on older locations.
+  city?: string
+  state?: string
 }
 
 export interface LandSourcingHandoff {

@@ -23,7 +23,7 @@ interface EnumValue { code: string; label: string }
 // --- Wire types (camelCase JSON from the API) ---------------------------------------------
 
 interface ApiPerson { id: string; name: string; initials: string }
-interface ApiLocation { name: string; pincode: string }
+interface ApiLocation { name: string; pincode: string; city?: string; state?: string }
 interface ApiQualification {
   verifiedContact: boolean; interestConfirmed: boolean; consent: boolean
   customerType: EnumValue | null; propertyRequirement: string; propertyType: EnumValue | null
@@ -93,7 +93,7 @@ function toQualification(q: ApiQualification): Qualification {
     customerType: label(q.customerType), propertyRequirement: q.propertyRequirement,
     propertyType: label(q.propertyType), budget: label(q.budget), size: label(q.size),
     timeline: label(q.timeline), landStatus: label(q.landStatus), source: label(q.source),
-    locations: q.locations.map(item => ({ name: item.name, pincode: item.pincode })),
+    locations: q.locations.map(item => ({ name: item.name, pincode: item.pincode, city: item.city ?? '', state: item.state ?? '' })),
     coordinator: q.coordinator || undefined, approximateFamilies: q.approximateFamilies ?? undefined,
     sharedRequirement: q.sharedRequirement || undefined, combinedBudget: q.combinedBudget || undefined,
     commonLocation: q.commonLocation || undefined,
@@ -181,7 +181,7 @@ function qualificationBody(q: Qualification) {
     customerType: blank(q.customerType), propertyRequirement: q.propertyRequirement,
     propertyType: blank(q.propertyType), budget: blank(q.budget), size: blank(q.size),
     timeline: blank(q.timeline), landStatus: blank(q.landStatus), source: blank(q.source),
-    locations: q.locations.map(item => ({ name: item.name, pincode: item.pincode })),
+    locations: q.locations.map(item => ({ name: item.name, pincode: item.pincode, city: item.city ?? '', state: item.state ?? '' })),
     coordinator: q.coordinator ?? '', approximateFamilies: q.approximateFamilies || null,
     sharedRequirement: q.sharedRequirement ?? '', combinedBudget: q.combinedBudget ?? '',
     commonLocation: q.commonLocation ?? '',
