@@ -11,11 +11,11 @@ import type {
   ContactAttempt, CrmState, Customer, DocumentRecord, FeedbackComment, FeedbackTeam, FollowUp, Lead,
   LeadDisposition, LeadFilters, Qualification, Role, User,
 } from '../types'
+import { SHOW_PREVIEW_LOGINS } from '../lib/preview'
 
 const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://localhost:8000/api/v1'
 const TOKEN_KEY = 'kennix.crm.tokens.v1'
 const AUTH_KEY = 'kennix.crm.auth.v1'
-const SHOW_PREVIEW_LOGINS = import.meta.env.VITE_PREVIEW_LOGINS !== 'false'
 
 interface Tokens { access: string; refresh: string }
 interface EnumValue { code: string; label: string }

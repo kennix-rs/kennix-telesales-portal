@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { LoginLayout, PreviewAccounts } from '../components/LoginLayout'
 import { Button, Field } from '../components/ui'
 import { useAuth } from '../contexts/AuthContext'
+import { SHOW_PREVIEW_LOGINS } from '../lib/preview'
 import { PREVIEW_PASSWORD, crmService } from '../services/crmService'
 import type { User } from '../types'
 
@@ -24,12 +25,12 @@ export function LoginPage() {
     void crmService.listUsers().then(users => { if (active) setAccounts(users) })
     return () => { active = false }
   }, [])
-  const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({ resolver: zodResolver(schema), defaultValues: { email: 'priya.singh@kennix.in', password: PREVIEW_PASSWORD } })
+  const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm<FormData>({ resolver: zodResolver(schema), defaultValues: SHOW_PREVIEW_LOGINS ? { email: 'priya.singh@kennix.in', password: PREVIEW_PASSWORD } : { email: '', password: '' } })
   if (user) return <Navigate to="/home" replace/>
   const submit = async (data: FormData) => {
     setError('')
     const ok = await login(data.email, data.password)
-    if (!ok) { setError('Email or password is incorrect. Use one of the preview accounts below.'); return }
+    if (!ok) { setError(SHOW_PREVIEW_LOGINS ? 'Email or password is incorrect. Use one of the preview accounts below.' : 'Email or password is incorrect.'); return }
     navigate('/home')
   }
   return <LoginLayout portal="Telesales / CRM" title="Welcome back" subtitle="Sign in to your Kennix telesales workspace.">
@@ -39,9 +40,9 @@ export function LoginPage() {
       {error && <div role="alert" className="login-error">{error}</div>}
       <Button className="login-submit" disabled={isSubmitting}>{isSubmitting ? 'Signing in…' : <>Sign in <ArrowRight size={16}/></>}</Button>
     </form>
-    <PreviewAccounts
+    {SHOW_PREVIEW_LOGINS && <PreviewAccounts
       accounts={accounts.map(account => ({ key: account.id, name: account.name, detail: account.title, choose: () => { setValue('email', account.email); setValue('password', PREVIEW_PASSWORD); setError('') } }))}
       hint={<>Common password: <strong>{PREVIEW_PASSWORD}</strong></>}
-    />
+    />}
   </LoginLayout>
 }
