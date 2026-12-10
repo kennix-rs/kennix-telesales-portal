@@ -145,8 +145,8 @@ describe('ApiCrmService', () => {
     expect(localStorage.getItem('kennix.crm.auth.v1')).toBeNull()
   })
 
-  it('lists preview accounts on the sign-in page and members once signed in', async () => {
-    expect((await service.listUsers()).map(user => user.email)).toContain('kavya.sethi@kennix.in')
+  it('lists no accounts before sign-in and the members once signed in', async () => {
+    expect(await service.listUsers()).toEqual([])
     signIn()
     handler = () => ({ status: 200, body: [{ department: e('telesales', 'Telesales'), role: e('executive', 'Executive'), title: 'Telesales Executive',
       teamName: 'North Growth', manager: { userId: 'u-kavya', name: 'Kavya Sethi' }, user: { id: 'u-priya', name: 'Priya Singh', email: 'priya.singh@kennix.in', initials: 'PS' } }] })

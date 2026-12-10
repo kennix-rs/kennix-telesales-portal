@@ -6,12 +6,10 @@
  * The API returns enums as `{code, label}`; labels are the strings these screens already use, and
  * the API accepts labels on writes, so mapping is mostly `.label`.
  */
-import { previewUsers } from '../data/fixtures'
 import type {
   ContactAttempt, CrmState, Customer, DocumentRecord, FeedbackComment, FeedbackTeam, FollowUp, Lead,
   LeadDisposition, LeadFilters, Qualification, Role, User,
 } from '../types'
-import { SHOW_PREVIEW_LOGINS } from '../lib/preview'
 
 const API_URL = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || 'http://localhost:8000/api/v1'
 const TOKEN_KEY = 'kennix.crm.tokens.v1'
@@ -270,7 +268,7 @@ export class ApiCrmService {
 
   async listUsers(): Promise<User[]> {
     // The sign-in page lists the demo accounts before anyone is signed in.
-    if (!readTokens()) return SHOW_PREVIEW_LOGINS ? structuredClone(previewUsers) : []
+    if (!readTokens()) return []
     const members = await request<(ApiMembership & { user: NonNullable<ApiMembership['user']> })[]>('GET', '/telesales/members/')
     return members.map(member => toUser(member, member.user))
   }
