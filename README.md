@@ -25,7 +25,7 @@ Open the Vite URL shown in the terminal. State mutations and the active login pe
 
 ## Preview accounts
 
-All preview accounts use password `Preview@123`. The sign-in page offers these accounts only in `npm run dev` and in the browser preview mode; a build on the live API (`VITE_DATA_MODE=api`) neither shows them nor contains the password, unless `VITE_PREVIEW_LOGINS=true`.
+All preview accounts use password `Preview@123`. The sign-in page doesn't list them or the password; type them in.
 
 | Name | Email | Role |
 |---|---|---|
@@ -114,7 +114,6 @@ The same preview accounts and password work, because `seed_demo` loads this port
 |---|---|---|
 | `VITE_DATA_MODE` | `local` | `api` switches every screen to the backend |
 | `VITE_API_URL` | `http://localhost:8000/api/v1` | Backend base URL |
-| `VITE_PREVIEW_LOGINS` | shown in dev and preview mode, hidden on the live API | `true` shows the preview accounts on an API build; `false` hides them everywhere |
 
 `src/services/apiCrmService.ts` implements the same methods as `LocalCrmService`, so screens don't
 change. Sessions use JWTs (15-minute access token, refreshed automatically; signing out revokes it).
