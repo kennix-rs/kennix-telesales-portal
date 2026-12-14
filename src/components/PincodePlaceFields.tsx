@@ -26,8 +26,8 @@ export function cityFor(place: Place, state: string) {
  * (as in the Land Sourcing portal): a 6-digit pincode fills the state, city and locality, and
  * offers its other localities; a locality of 3+ letters offers matching places with their
  * pincodes. Everything stays editable, and a failed look-up leaves what was typed. Renders four
- * `.field` labels, so it sits in any form grid. The same component is in the Telesales, Sales and
- * agent registration portals; keep the copies alike.
+ * `.field` labels, so it sits in any form grid. The same component is in the Telesales and Sales
+ * portals (keep the copies alike); the agent registration form does the same in AgentFormStep.
  */
 export function PincodePlaceFields({ value, onChange, lookupPincode, searchPlaces, areaLabel = 'Area / locality', areaPlaceholder = 'e.g. Madhapur', areaRequired = false, disabled = false }: {
   value: PincodePlace
@@ -102,8 +102,10 @@ export function PincodePlaceFields({ value, onChange, lookupPincode, searchPlace
 
   return <>
     <StateCityFields state={value.state} city={value.city} required disabled={disabled} onChange={next => onChange(next)}/>
-    <label className="field relative">
+    <label className="field">
       <span>{areaLabel}{areaRequired && <b> *</b>}</span>
+      {/* The list hangs from the input, not the label, which a taller neighbour in the grid can stretch. */}
+      <span className="relative block">
       <input
         value={value.area}
         disabled={disabled}
@@ -116,6 +118,7 @@ export function PincodePlaceFields({ value, onChange, lookupPincode, searchPlace
       {suggestions.length > 0 && <div role="listbox" aria-label="Matching places" className="absolute left-0 right-0 top-full z-20 mt-1 max-h-64 overflow-auto rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
         {suggestions.map(place => <button type="button" role="option" aria-selected={false} key={`${place.name}-${place.pincode}`} onMouseDown={event => event.preventDefault()} onClick={() => choose(place)} className="block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-slate-50"><strong className="text-slate-900">{place.name}</strong> <span className="text-slate-500">· {place.district}, {stateName(place.state)} · {place.pincode}</span></button>)}
       </div>}
+      </span>
     </label>
     <label className="field">
       <span>Pincode <b>*</b></span>
