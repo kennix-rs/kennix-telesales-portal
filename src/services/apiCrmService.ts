@@ -6,6 +6,7 @@
  * The API returns enums as `{code, label}`; labels are the strings these screens already use, and
  * the API accepts labels on writes, so mapping is mostly `.label`.
  */
+import type { Place } from '../lib/pincodes'
 import type {
   ContactAttempt, CrmState, Customer, DocumentRecord, FeedbackComment, FeedbackTeam, FollowUp, Lead,
   LeadDisposition, LeadFilters, Qualification, Role, User,
@@ -370,4 +371,8 @@ export class ApiCrmService {
   }
 
   reset() { writeTokens(null) }
+
+  // Pincode look-ups through the backend, which asks India Post and caches the answer.
+  lookupPincode(pincode: string) { return /^\d{6}$/.test(pincode) ? request<Place[]>('GET', `/masterdata/pincodes/${pincode}/`) : Promise.resolve([]) }
+  searchPlaces(query: string) { return query.trim().length < 3 ? Promise.resolve([]) : request<Place[]>('GET', `/masterdata/places/?q=${encodeURIComponent(query.trim())}`) }
 }

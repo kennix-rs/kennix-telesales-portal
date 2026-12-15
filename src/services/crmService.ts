@@ -1,5 +1,6 @@
 import { createInitialState, previewUsers } from '../data/fixtures'
 import { ApiCrmService } from './apiCrmService'
+import { lookupPincodeDirect, searchPlacesDirect, type Place } from '../lib/pincodes'
 import { canManage, generateJourneyId, maskMobile, normalizeEmail, normalizePhone, qualificationMissing, stateFor, teamReference } from '../lib/utils'
 import type { BudgetRange, ContactAttempt, CrmState, FeedbackTeam, FollowUp, Lead, LeadDisposition, LeadFilters, PropertySize, PropertyType, Qualification, User } from '../types'
 
@@ -234,6 +235,11 @@ export class LocalCrmService {
   }
   async logout() { /* preview sessions have nothing to revoke */ }
   reset() { localStorage.removeItem(STORAGE_KEY) }
+
+  /** The localities, district and state of a pincode (India Post). */
+  lookupPincode(pincode: string): Promise<Place[]> { return lookupPincodeDirect(pincode) }
+  /** Places matching a location name, with their pincodes. */
+  searchPlaces(query: string): Promise<Place[]> { return searchPlacesDirect(query) }
 }
 
 /** The public methods every data service implements (local mock or API). */
